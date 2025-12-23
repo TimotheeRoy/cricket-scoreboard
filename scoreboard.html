@@ -228,6 +228,10 @@
                 activeTurnIndex++;
                 refreshUI();
                 toggleActiveTeam();
+                if (Object.values(points).every(v => v === 0)) {
+                    const hubert = new Audio("oss_jack.mp3");
+                    hubert.play();
+                }
             });
         </script>
         <form id="finishGame" hidden>
