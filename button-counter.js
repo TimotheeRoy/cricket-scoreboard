@@ -37,10 +37,24 @@ class CounterButton extends HTMLElement {
         }
       </style
     `;
-    this.shadowRoot.querySelector(".container").addEventListener("click", () =>
-      this.increment()
-    );
+
+    // Left click, arrow up and right are used to increment the counter
+    ["keydown", "click"].forEach(eventType => {
+      this.shadowRoot.querySelector(".container").addEventListener(eventType, (e) => {
+        if (e.key !== "ArrowUp" && e.key !== "ArrowRight" && e.type !== "click") { return; }
+        this.increment();
+      });
+    });
     this._counter = this.shadowRoot.querySelector("#value");
+
+    // Right click, arrow down and left are used to decrement the counter
+    ["keydown", "contextmenu"].forEach(eventType => {
+      this.shadowRoot.querySelector(".container").addEventListener(eventType, (e) => {
+        if (eventType === "contextmenu") e.preventDefault();
+        if (e.key !== "ArrowDown" && e.key !== "ArrowLeft" && e.type !== "contextmenu") { return; }
+        this.decrement();
+      });
+    });
   }
 
   attributeChangedCallback(attrName, oldValue, newValue) {
@@ -51,6 +65,10 @@ class CounterButton extends HTMLElement {
 
   increment() {
     this.dataset.value = (parseInt(this.dataset.value) + 1) % 10;
+  }
+
+  decrement() {
+    this.dataset.value = (parseInt(this.dataset.value) + 9) % 10;
   }
 
   get value() {
