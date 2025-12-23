@@ -3,7 +3,7 @@
 :root {
     --light: ghostwhite;
     --dark: black;
-    --light-accent: rgba(255, 140, 0, 0.25);
+    --yellow: #ffe03d;
 }
 
 body {
@@ -61,6 +61,15 @@ body {
     justify-content: center;
 }
 
+#actions input[type=submit] {
+    color: var(--yellow);
+}
+
+#actions input[type=submit]:hover {
+    color: var(--dark);
+    background-color: var(--yellow);
+}
+
 /* scoreboard style */
 
 #content-container {
@@ -78,6 +87,10 @@ table {
 
 table caption {
     margin-bottom: 0.5rem;
+}
+
+thead > tr :first-child {
+    border-right: 2px solid black;
 }
 
 th {
@@ -101,6 +114,10 @@ tfoot td {
     font-weight: bold;
 }
 
+tfoot > tr :first-child {
+    border-right: 2px solid black;
+}
+
 table th:not(:nth-child(1)),
 td:not(:nth-child(1)) {
     cursor: pointer;
@@ -113,15 +130,22 @@ button-counter::part(container) {
 
 button-counter::part(button) {
     background-color: var(--dark);
-    color: white;
+    color: var(--yellow);
 }
 
 button-counter:not([data-value="0"])::part(container) {
-    background-color: var(--light-accent);
+    background-color: var(--yellow);
 }
 
 button-counter[data-value="0"]::part(container) {
     background-color: var(--light);
+}
+
+button-counter::part(button):hover {
+    background-color: var(--yellow);
+    color: var(--dark);
+    outline: 1px solid black;
+    cursor: pointer;
 }
 
 #addTurn,
@@ -162,12 +186,11 @@ button-counter[data-value="0"]::part(container) {
     padding: 0.5rem 1rem;
 }
 #addTurn input[type=submit]:hover {
-    background-color: var(--light-accent);
+    background-color: var(--yellow);
 }
 
 #addTurn #add {
     outline: 1px solid black;
-    text-decoration: underline var(--dark);
 }
 
 #finishGame h2 {
@@ -183,13 +206,6 @@ button-counter[data-value="0"]::part(container) {
     margin-top: 1rem;
     display: flex;
     justify-content: space-evenly;
-}
-
-#finishGame input[type=submit]:hover {
-    background-color: var(--light);
-    color: var(--dark);
-    outline: 2px solid black;
-    text-decoration: underline var(--dark);
 }
 
 /* Use an horizontal layout for desktop */
